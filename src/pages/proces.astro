@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageHero from "../components/PageHero.astro";
+import PhilosophySection from "../components/PhilosophySection.astro";
+import { SITE } from "../data/site";
+
+const title = "Procesul Nostru";
+const description =
+    "De la selecția lemnului până la ultimul strat de finisaj — descoperă etapele prin care trece fiecare piesă de mobilier executată în atelierul nostru.";
+
+const procesSteps = [
+    {
+        number: "01",
+        title: "Consultanță & Design",
+        body: "Fiecare proiect începe cu o discuție sinceră. Ascultăm nevoile tale, studiem spațiul și propunem soluții care îmbină funcționalitatea cu estetica naturală a lemnului masiv.",
+        image: "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?q=80&w=2000&auto=format&fit=crop",
+    },
+    {
+        number: "02",
+        title: "Selecția Materialului",
+        body: "Alegem esențe tari indigene — stejar, nuc, frasin, cireș — exclusiv din surse responsabile. Fiecare scândură este inspectată manual pentru fibre uniforme și absența defectelor ascunse.",
+        image: "https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=2000&auto=format&fit=crop",
+    },
+    {
+        number: "03",
+        title: "Uscare Naturală",
+        body: "Lemnul uscat natural între 12 și 36 luni păstrează rezistența fibrelor și reduce tensiunile interne. Este cea mai lentă etapă, dar cea mai importantă pentru durabilitate.",
+        image: "https://images.unsplash.com/photo-1605380598177-d68f7051a221?q=80&w=2000&auto=format&fit=crop",
+    },
+    {
+        number: "04",
+        title: "Tăiere & Îmbinări",
+        body: "Executăm îmbinări tradiționale — coadă de rândunică, cep și mortezare — toate realizate manual cu ferrăstrău japonez și daltă. Fără șuruburi. Fără cuie. Doar geometrie precisă.",
+        image: "https://images.unsplash.com/photo-1611486212557-88be5ff6f941?q=80&w=2000&auto=format&fit=crop",
+    },
+    {
+        number: "05",
+        title: "Asamblare & Testare",
+        body: "Asamblăm structura fără adezivi sintetici, folosind doar cola de tâmplărie pe bază de caseină. Fiecare îmbinare este testată pentru rezistență și precizie milimetrică.",
+        image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=2000&auto=format&fit=crop",
+    },
+    {
+        number: "06",
+        title: "Șlefuire & Finisare",
+        body: "Șlefuim manual cu granulații progresive — de la 80 la 400 — pentru o suprafață catifelată. Aplicăm uleiuri vegetale și ceară de albine, fără solvenți sau lacuri sintetice.",
+        image: "https://images.unsplash.com/photo-1540569014015-19a7be504e3a?q=80&w=2000&auto=format&fit=crop",
+    },
+];
+
+const pageSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${title} - ${SITE.name}`,
+    description: description,
+    url: `${SITE.url}/proces`,
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    keywords={[...SITE.keywords, "proces tâmplărie", "meșteșug tradițional"]}
+    jsonLd={pageSchema}
+>
+    <PageHero
+        eyebrow="Meșteșug Autentic"
+        title="PROCESUL NOSTRU DE LUCRU"
+        italicWord="PROCESUL"
+        description="Fiecare piesă parcurge același ritual — selecție atentă, uscare lentă, îmbinări tradiționale și finisare manuală. Explorează etapele care transformă lemnul brut în mobilier care durează generații."
+    />
+
+    <PhilosophySection
+        headingBefore="NU EXISTĂ SCURTĂTURI CÂND VORBIM DESPRE "
+        italic="CALITATE"
+        headingAfter=" AUTENTICĂ ȘI DURABILITATE."
+        pillars={[
+            {
+                title: "Manual",
+                body: "Preferăm uneltele tradiționale pentru îmbinări și sculptură. Mâinile simt lemnul mai bine decât orice mașină — și respectă fibra fără să o forțeze.",
+            },
+            {
+                title: "Natural",
+                body: "Folosim exclusiv finisaje pe bază de ingrediente naturale — uleiuri vegetale, ceară de albine. Fără lacuri, fără solvenți, fără chimicale agresive.",
+            },
+            {
+                title: "Durabil",
+                body: "Mobilierul nostru nu este făcut pentru 5 ani. Este gândit să traverseze generații, să capete patină și să devină mai frumos cu timpul.",
+            },
+        ]}
+    />
+
+    <section class="pb-24 w-full">
+        <div class="max-w-screen-xl mx-auto px-6 sm:px-8">
+            <h2
+                class="reveal font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase mb-16 text-center"
+            >
+                ETAPELE PROCESULUI
+            </h2>
+
+            <div class="space-y-24 md:space-y-32">
+                {
+                    procesSteps.map((step, index) => (
+                        <article
+                            class:list={[
+                                "reveal grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center",
+                                `reveal-delay-${(index % 4) + 1}`,
+                            ]}
+                        >
+                            <div
+                                class:list={[
+                                    "lg:col-span-6",
+                                    index % 2 === 1 && "lg:order-2",
+                                ]}
+                            >
+                                <div class="aspect-[4/3] rounded-sm overflow-hidden bg-gray-200/50">
+                                    <img
+                                        src={step.image}
+                                        alt={step.title}
+                                        loading="lazy"
+                                        decoding="async"
+                                        class="w-full h-full object-cover grayscale-[20%]"
+                                    />
+                                </div>
+                            </div>
+                            <div
+                                class:list={[
+                                    "lg:col-span-6",
+                                    index % 2 === 1 && "lg:order-1",
+                                ]}
+                            >
+                                <p class="text-[12px] uppercase tracking-[0.25em] text-gray-400 font-bold mb-4">
+                                    Etapa {step.number}
+                                </p>
+                                <h3 class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase mb-6 leading-[1.05]">
+                                    {step.title}
+                                </h3>
+                                <p class="text-gray-500 text-lg leading-relaxed">
+                                    {step.body}
+                                </p>
+                            </div>
+                        </article>
+                    ))
+                }
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 w-full border-t border-gray-800/10 bg-white/50">
+        <div class="max-w-screen-xl mx-auto px-6 sm:px-8 text-center">
+            <div class="reveal flex flex-col items-center gap-8">
+                <h2
+                    class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase max-w-3xl leading-[1.1]"
+                >
+                    CURIOS SĂ VEZI <span
+                        class="font-gambetta italic font-normal text-gray-800"
+                        >REZULTATUL</span
+                    >?
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl">
+                    Explorează lucrările finalizate și descoperă cum arată
+                    meșteșugul aplicat în mobilier real.
+                </p>
+                <a
+                    href="/lucrari"
+                    class="inline-flex mt-4 px-8 py-4 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+                >
+                    Vezi Lucrările
+                </a>
+            </div>
+        </div>
+    </section>
+</Layout>

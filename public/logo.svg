@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#f2f2f2"/>
+  <g transform="translate(40, 40)">
+    <path d="M60 0 L60 120 L120 120 L120 60 L80 60 L80 0 Z" fill="#111111" stroke="#c9a876" stroke-width="3"/>
+    <circle cx="70" cy="30" r="5" fill="#c9a876"/>
+    <circle cx="90" cy="70" r="5" fill="#c9a876"/>
+  </g>
+  <text x="100" y="180" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#111111" text-anchor="middle">ATELIER TUTOVA</text>
+</svg>

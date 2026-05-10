@@ -1,0 +1,75 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import LucrareCard from "../../components/LucrareCard.astro";
+import { LUCRARI } from "../../data/lucrari";
+import { SITE } from "../../data/site";
+
+const title = "Lucrări";
+const description =
+    "Portofoliu complet al lucrărilor noastre — mobilier la comandă, restaurări și detalii de meșteșug executate manual din lemn masiv.";
+
+const collectionSchema = {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: `${title} - ${SITE.name}`,
+    description: description,
+    url: `${SITE.url}/lucrari`,
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    keywords={[...SITE.keywords, "portofoliu", "galerie lucrări"]}
+    jsonLd={collectionSchema}
+>
+    <PageHero
+        eyebrow="Portofoliu"
+        title="LUCRĂRI EXECUTATE"
+        italicWord="EXECUTATE"
+        description="Fiecare proiect este o poveste unică — de la selecția lemnului până la ultimul strat de ceară naturală. Explorează piesele finalizate și descoperă atenția pe care o acordăm fiecărui detaliu."
+    />
+
+    <section class="pb-24 w-full max-w-screen-xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {
+                LUCRARI.map((lucrare, index) => (
+                    <LucrareCard
+                        lucrare={lucrare}
+                        rounded="sm"
+                        aspect="h-[500px]"
+                        eager={index < 3}
+                    />
+                ))
+            }
+        </div>
+    </section>
+
+    <section
+        class="py-24 w-full border-t border-gray-800/10 bg-white/50"
+    >
+        <div class="max-w-screen-xl mx-auto px-6 sm:px-8 text-center">
+            <div class="reveal flex flex-col items-center gap-8">
+                <h2
+                    class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase max-w-3xl leading-[1.1]"
+                >
+                    AI UN PROIECT ÎN <span
+                        class="font-gambetta italic font-normal text-gray-800"
+                        >MINTE</span
+                    >?
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl">
+                    Lucrăm la comandă pentru fiecare spațiu și fiecare viziune. Contactează-ne
+                    pentru o discuție fără obligații.
+                </p>
+                <a
+                    href="/#contact"
+                    class="inline-flex mt-4 px-8 py-4 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+                >
+                    Începe un proiect
+                </a>
+            </div>
+        </div>
+    </section>
+</Layout>

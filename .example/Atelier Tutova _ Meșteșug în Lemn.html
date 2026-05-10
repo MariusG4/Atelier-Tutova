@@ -1,0 +1,1806 @@
+<!doctype html>
+<html lang="ro" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="view-transition" content="same-origin" />
+        <title>Atelier Tutova | Meșteșug în Lemn</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+        <style>
+            @import url("https://api.fontshare.com/v2/css?f[]=clash-display@700&f[]=satoshi@500,700&f[]=gambetta@400i&display=swap");
+
+            :root {
+                --ease-custom: cubic-bezier(0.77, 0, 0.175, 1);
+            }
+
+            @view-transition {
+                navigation: auto;
+            }
+
+            ::view-transition-old(root),
+            ::view-transition-new(root) {
+                animation-duration: 0.4s;
+                animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            ::view-transition-old(root) {
+                animation-name: fade-out;
+            }
+            ::view-transition-new(root) {
+                animation-name: fade-in;
+            }
+
+            @keyframes fade-out {
+                from {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+                to {
+                    opacity: 0;
+                    transform: scale(0.98);
+                }
+            }
+
+            @keyframes fade-in {
+                from {
+                    opacity: 0;
+                    transform: scale(1.02);
+                }
+                to {
+                    opacity: 1;
+                    transform: scale(1);
+                }
+            }
+
+            body {
+                background-color: #f2f2f2;
+                color: #111111;
+                font-family: "Satoshi", sans-serif;
+                -webkit-font-smoothing: antialiased;
+                -moz-osx-font-smoothing: grayscale;
+            }
+
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6,
+            .font-clash {
+                font-family: "Clash Display", sans-serif;
+            }
+
+            .font-gambetta {
+                font-family: "Gambetta", serif;
+            }
+
+            .reveal-img {
+                transition:
+                    transform 700ms var(--ease-custom),
+                    filter 700ms var(--ease-custom);
+            }
+
+            .hover-trigger:hover .reveal-img {
+                transform: scale(1.05);
+                filter: grayscale(0%);
+            }
+
+            .nav-blur {
+                background-color: rgba(242, 242, 242, 0.9);
+                backdrop-filter: blur(12px);
+            }
+
+            @keyframes float1 {
+                0%,
+                100% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+                50% {
+                    transform: translate(-10px, 15px) rotate(1deg);
+                }
+            }
+            @keyframes float2 {
+                0%,
+                100% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+                50% {
+                    transform: translate(15px, -10px) rotate(-1deg);
+                }
+            }
+            @keyframes float3 {
+                0%,
+                100% {
+                    transform: translate(0, 0) scale(1);
+                }
+                50% {
+                    transform: translate(-8px, -15px) scale(1.02);
+                }
+            }
+            @keyframes float4 {
+                0%,
+                100% {
+                    transform: translate(0, 0) rotate(0deg);
+                }
+                50% {
+                    transform: translate(10px, 10px) rotate(1.5deg);
+                }
+            }
+            @keyframes float5 {
+                0%,
+                100% {
+                    transform: translate(0, 0) scale(1);
+                }
+                50% {
+                    transform: translate(-12px, 8px) scale(0.98);
+                }
+            }
+
+            .float-img-1 {
+                animation: float1 7s ease-in-out infinite;
+            }
+            .float-img-2 {
+                animation: float2 6.5s ease-in-out infinite reverse;
+            }
+            .float-img-3 {
+                animation: float3 8s ease-in-out infinite;
+            }
+            .float-img-4 {
+                animation: float4 7.5s ease-in-out infinite alternate;
+            }
+            .float-img-5 {
+                animation: float5 6s ease-in-out infinite;
+            }
+        </style>
+        <script>
+            // Fix for modern-screenshot fetch errors and general third-party network failures
+            window.addEventListener("unhandledrejection", function (event) {
+                if (
+                    event.reason &&
+                    (event.reason.message === "Failed to fetch" ||
+                        (event.reason.stack &&
+                            event.reason.stack.includes("modern-screenshot")))
+                ) {
+                    event.preventDefault();
+                    console.warn(
+                        "Suppressed an unhandled fetch rejection from third-party utility.",
+                    );
+                }
+            });
+
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            bg: "#f2f2f2",
+                            dark: "#111111",
+                            gray: {
+                                400: "#b6b5b5",
+                                500: "#838282",
+                                800: "#1e1e1e",
+                            },
+                            echo: {
+                                1: "#c9a876",
+                                2: "#d4b896",
+                                3: "#dcc4a8",
+                                4: "#e3d0b8",
+                            },
+                        },
+                        letterSpacing: {
+                            clash: "-0.05em",
+                        },
+                        lineHeight: {
+                            clash: "0.9",
+                        },
+                        transitionTimingFunction: {
+                            custom: "cubic-bezier(0.77, 0, 0.175, 1)",
+                        },
+                    },
+                },
+            };
+        </script>
+
+        <meta
+            name="preview-version"
+            content="8be95170-0d55-4fd2-843a-1d72e39385cf"
+        />
+        <meta name="preview-timestamp" content="2026-05-03T18:39:59.497Z" />
+
+        <style>
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar,
+            *::-webkit-scrollbar {
+                display: none !important;
+                width: 0 !important;
+                height: 0 !important;
+            }
+            html,
+            body,
+            * {
+                -ms-overflow-style: none !important;
+                scrollbar-width: none !important;
+            }
+        </style>
+        <style>
+            body:not(.sd-ready) {
+                opacity: 0 !important;
+            }
+            body.sd-ready {
+                opacity: 1 !important;
+                transition: opacity 0.1s ease-in;
+            }
+            sd-component {
+                display: block;
+            }
+        </style>
+
+        <script type="module">
+            (function () {
+                document.addEventListener(
+                    "wheel",
+                    function (e) {
+                        if (e.ctrlKey) e.preventDefault();
+                    },
+                    { passive: false },
+                );
+            })();
+        </script>
+        <script type="module">
+            // SuperDesign Runtime
+            console.log(
+                "[SuperDesign] Preview loaded for versionId:",
+                "8be95170-0d55-4fd2-843a-1d72e39385cf",
+            );
+
+            window.__SUPERDESIGN_PREVIEW__ = {
+                versionId: "8be95170-0d55-4fd2-843a-1d72e39385cf",
+                timestamp: "2026-05-03T18:39:59.497Z",
+                _modernScreenshotModule: null,
+
+                sendMessage: function (type, data) {
+                    if (window.parent) {
+                        window.parent.postMessage(
+                            {
+                                source: "superdesign-preview",
+                                type: type,
+                                data: data,
+                                versionId: this.versionId,
+                            },
+                            "*",
+                        );
+                    }
+                },
+
+                ready: function () {
+                    this.sendMessage("ready", { timestamp: Date.now() });
+                },
+
+                _captureScreenshotInternal: async function () {
+                    if (!this._modernScreenshotModule) {
+                        console.log(
+                            "[SuperDesign] Loading modern-screenshot library...",
+                        );
+                        this._modernScreenshotModule =
+                            await import("https://esm.sh/modern-screenshot@4.6.6");
+                    }
+                    var modernScreenshot = this._modernScreenshotModule;
+                    if (!modernScreenshot || !modernScreenshot.domToCanvas) {
+                        throw new Error("modern-screenshot library not loaded");
+                    }
+
+                    var scrollX = window.scrollX || window.pageXOffset;
+                    var scrollY = window.scrollY || window.pageYOffset;
+                    var viewportWidth = window.innerWidth;
+                    var viewportHeight = window.innerHeight;
+                    var documentWidth = Math.max(
+                        document.documentElement.scrollWidth,
+                        document.documentElement.offsetWidth,
+                        document.documentElement.clientWidth,
+                        document.body.scrollWidth,
+                        document.body.offsetWidth,
+                    );
+                    var documentHeight = Math.max(
+                        document.documentElement.scrollHeight,
+                        document.documentElement.offsetHeight,
+                        document.documentElement.clientHeight,
+                        document.body.scrollHeight,
+                        document.body.offsetHeight,
+                    );
+
+                    var isMobile = /iPhone|iPad|iPod|Android/i.test(
+                        navigator.userAgent,
+                    );
+                    var pixelRatio = isMobile
+                        ? 1
+                        : window.devicePixelRatio || 1;
+
+                    var dataUrl;
+
+                    if (isMobile) {
+                        var wrapper = document.createElement("div");
+                        wrapper.style.cssText =
+                            "position:fixed;top:0;left:0;width:" +
+                            viewportWidth +
+                            "px;height:" +
+                            viewportHeight +
+                            "px;overflow:hidden;z-index:999999;pointer-events:none;";
+                        var clone = document.body.cloneNode(true);
+                        clone.style.cssText =
+                            "position:absolute;top:" +
+                            -scrollY +
+                            "px;left:" +
+                            -scrollX +
+                            "px;margin:0;width:" +
+                            documentWidth +
+                            "px;";
+                        wrapper.appendChild(clone);
+                        document.body.appendChild(wrapper);
+                        try {
+                            var viewportCanvas =
+                                await modernScreenshot.domToCanvas(wrapper, {
+                                    scale: 1,
+                                    backgroundColor: "#ffffff",
+                                    width: viewportWidth,
+                                    height: viewportHeight,
+                                });
+                            dataUrl = viewportCanvas.toDataURL(
+                                "image/png",
+                                0.5,
+                            );
+                        } finally {
+                            document.body.removeChild(wrapper);
+                        }
+                    } else {
+                        var fullCanvas = await modernScreenshot.domToCanvas(
+                            document.documentElement,
+                            {
+                                scale: pixelRatio,
+                                backgroundColor: "#ffffff",
+                                width: documentWidth,
+                                height: documentHeight,
+                            },
+                        );
+                        var viewportCanvas = document.createElement("canvas");
+                        viewportCanvas.width = viewportWidth * pixelRatio;
+                        viewportCanvas.height = viewportHeight * pixelRatio;
+                        var ctx = viewportCanvas.getContext("2d");
+                        if (!ctx)
+                            throw new Error("Failed to get canvas context");
+                        ctx.drawImage(
+                            fullCanvas,
+                            scrollX * pixelRatio,
+                            scrollY * pixelRatio,
+                            viewportWidth * pixelRatio,
+                            viewportHeight * pixelRatio,
+                            0,
+                            0,
+                            viewportWidth * pixelRatio,
+                            viewportHeight * pixelRatio,
+                        );
+                        dataUrl = viewportCanvas.toDataURL("image/png", 1.0);
+                    }
+
+                    if (
+                        !dataUrl ||
+                        !dataUrl.startsWith("data:image/png;base64,") ||
+                        dataUrl.length < 100
+                    ) {
+                        throw new Error("Invalid screenshot data");
+                    }
+
+                    return {
+                        dataUrl: dataUrl,
+                        viewportWidth: viewportWidth,
+                        viewportHeight: viewportHeight,
+                        pixelRatio: pixelRatio,
+                    };
+                },
+
+                autoCapture: async function () {
+                    if (window === window.parent) return;
+                    try {
+                        var result = await this._captureScreenshotInternal();
+                        this.sendMessage("auto-screenshot", {
+                            dataUrl: result.dataUrl,
+                            timestamp: Date.now(),
+                            viewportWidth: result.viewportWidth,
+                            viewportHeight: result.viewportHeight,
+                            pixelRatio: result.pixelRatio,
+                        });
+                    } catch (error) {
+                        console.error(
+                            "[SuperDesign] Auto-capture failed:",
+                            error,
+                        );
+                    }
+                },
+
+                captureScreenshot: async function (requestId, autoCaptureId) {
+                    try {
+                        this._currentRequestId = requestId;
+                        this._currentAutoCaptureId = autoCaptureId;
+                        var result = await this._captureScreenshotInternal();
+                        this.sendMessage("screenshot-captured", {
+                            dataUrl: result.dataUrl,
+                            timestamp: Date.now(),
+                            viewportWidth: result.viewportWidth,
+                            viewportHeight: result.viewportHeight,
+                            pixelRatio: result.pixelRatio,
+                            requestId: this._currentRequestId,
+                            autoCaptureId: this._currentAutoCaptureId,
+                        });
+                        return result.dataUrl;
+                    } catch (error) {
+                        console.error(
+                            "[SuperDesign] Screenshot capture failed:",
+                            error,
+                        );
+                        this.sendMessage("screenshot-error", {
+                            error: error.message || String(error),
+                            timestamp: Date.now(),
+                            requestId: this._currentRequestId,
+                            autoCaptureId: this._currentAutoCaptureId,
+                        });
+                        throw error;
+                    }
+                },
+            };
+
+            // Font loading helpers
+            window.__SUPERDESIGN_PREVIEW__.loadedFonts = new Set();
+            window.__SUPERDESIGN_PREVIEW__.loadGoogleFont = function (
+                fontFamily,
+            ) {
+                if (!fontFamily || this.loadedFonts.has(fontFamily)) return;
+                if (fontFamily.startsWith("Custom-")) return;
+
+                var systemFonts = [
+                    "system-ui",
+                    "-apple-system",
+                    "BlinkMacSystemFont",
+                    "Segoe UI",
+                    "Roboto",
+                    "Helvetica",
+                    "Arial",
+                    "sans-serif",
+                    "Georgia",
+                    "Times New Roman",
+                    "Times",
+                    "serif",
+                    "Menlo",
+                    "Monaco",
+                    "Consolas",
+                    "Courier New",
+                    "monospace",
+                ];
+                if (
+                    systemFonts.some(function (sf) {
+                        return fontFamily
+                            .toLowerCase()
+                            .includes(sf.toLowerCase());
+                    })
+                )
+                    return;
+
+                if (
+                    !document.querySelector(
+                        'link[href*="fonts.googleapis.com"]',
+                    )
+                ) {
+                    var preconnect1 = document.createElement("link");
+                    preconnect1.rel = "preconnect";
+                    preconnect1.href = "https://fonts.googleapis.com";
+                    document.head.appendChild(preconnect1);
+                    var preconnect2 = document.createElement("link");
+                    preconnect2.rel = "preconnect";
+                    preconnect2.href = "https://fonts.gstatic.com";
+                    preconnect2.crossOrigin = "anonymous";
+                    document.head.appendChild(preconnect2);
+                }
+
+                var linkId =
+                    "google-font-" +
+                    fontFamily.replace(/\\s+/g, "-").toLowerCase();
+                if (!document.getElementById(linkId)) {
+                    var link = document.createElement("link");
+                    link.id = linkId;
+                    link.rel = "stylesheet";
+                    link.href =
+                        "https://fonts.googleapis.com/css2?family=" +
+                        encodeURIComponent(fontFamily) +
+                        ":wght@400;500;600;700&display=swap";
+                    link.onerror = function () {
+                        console.error(
+                            "[SuperDesign] Failed to load Google Font:",
+                            fontFamily,
+                        );
+                    };
+                    document.head.appendChild(link);
+                }
+                this.loadedFonts.add(fontFamily);
+            };
+
+            window.__SUPERDESIGN_PREVIEW__.loadedCustomFonts = new Set();
+            window.__SUPERDESIGN_PREVIEW__.loadCustomFont = function (
+                fontInfo,
+            ) {
+                if (!fontInfo || !fontInfo.family || !fontInfo.url) return;
+                if (this.loadedCustomFonts.has(fontInfo.family)) return;
+                var styleId =
+                    "custom-font-" +
+                    fontInfo.family.replace(/[^a-zA-Z0-9]/g, "-");
+                if (document.getElementById(styleId)) return;
+                var style = document.createElement("style");
+                style.id = styleId;
+                style.textContent =
+                    "@font-face { " +
+                    'font-family: "' +
+                    fontInfo.family +
+                    '"; ' +
+                    'src: url("' +
+                    fontInfo.url +
+                    '") format("' +
+                    (fontInfo.format || "woff2") +
+                    '"); ' +
+                    "font-weight: 100 900; font-style: normal; font-display: swap; }";
+                document.head.appendChild(style);
+                this.loadedCustomFonts.add(fontInfo.family);
+            };
+
+            // Theme sync
+            window.__SUPERDESIGN_PREVIEW__.applyTheme = function (
+                payload,
+                isDark,
+            ) {
+                var root = document.documentElement;
+                var colorVars = isDark ? payload.dark : payload.light;
+                for (var name in colorVars) {
+                    if (colorVars.hasOwnProperty(name)) {
+                        root.style.setProperty(name, colorVars[name]);
+                    }
+                }
+
+                if (payload.customFonts && Array.isArray(payload.customFonts)) {
+                    payload.customFonts.forEach(function (fontInfo) {
+                        window.__SUPERDESIGN_PREVIEW__.loadCustomFont(fontInfo);
+                    });
+                }
+
+                if (payload.typography) {
+                    var t = payload.typography;
+                    if (t.fontSans && !t.fontSans.startsWith("Custom-"))
+                        window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(
+                            t.fontSans,
+                        );
+                    if (t.fontSerif && !t.fontSerif.startsWith("Custom-"))
+                        window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(
+                            t.fontSerif,
+                        );
+                    if (t.fontMono && !t.fontMono.startsWith("Custom-"))
+                        window.__SUPERDESIGN_PREVIEW__.loadGoogleFont(
+                            t.fontMono,
+                        );
+
+                    var formatFontValue = function (ff) {
+                        if (!ff) return ff;
+                        var first = ff
+                            .split(",")[0]
+                            .trim()
+                            .replace(/^["']|["']$/g, "");
+                        return first.startsWith("var(")
+                            ? first
+                            : '"' + first + '"';
+                    };
+                    root.style.setProperty(
+                        "--font-sans",
+                        formatFontValue(t.fontSans),
+                    );
+                    root.style.setProperty(
+                        "--font-serif",
+                        formatFontValue(t.fontSerif),
+                    );
+                    root.style.setProperty(
+                        "--font-mono",
+                        formatFontValue(t.fontMono),
+                    );
+                    root.style.setProperty("--font-size", t.fontSize);
+                    root.style.setProperty("--line-height", t.lineHeight);
+                    root.style.setProperty(
+                        "--letter-spacing-body",
+                        t.letterSpacing,
+                    );
+                    root.style.setProperty(
+                        "--letter-spacing-heading",
+                        t.headingLetterSpacing,
+                    );
+                    root.style.setProperty(
+                        "--font-weight-regular",
+                        t.fontWeightRegular,
+                    );
+                    root.style.setProperty(
+                        "--font-weight-bold",
+                        t.fontWeightBold,
+                    );
+                }
+
+                if (payload.effects) {
+                    root.style.setProperty("--radius", payload.effects.radius);
+                    root.style.setProperty("--shadow", payload.effects.shadow);
+                }
+
+                if (isDark) {
+                    root.classList.add("dark");
+                } else {
+                    root.classList.remove("dark");
+                }
+            };
+
+            // Message listener
+            window.addEventListener("message", function (event) {
+                if (event.data && event.data.type === "request-screenshot") {
+                    if (window.__SUPERDESIGN_PREVIEW__) {
+                        window.__SUPERDESIGN_PREVIEW__.captureScreenshot(
+                            event.data.requestId,
+                            event.data.autoCaptureId,
+                        );
+                    }
+                }
+
+                if (
+                    event.data &&
+                    event.data.type === "superdesign-theme-update"
+                ) {
+                    if (window.__SUPERDESIGN_PREVIEW__ && event.data.payload) {
+                        var isDark = event.data.isDark || false;
+                        window.__SUPERDESIGN_PREVIEW__.applyTheme(
+                            event.data.payload,
+                            isDark,
+                        );
+                        window.__SUPERDESIGN_PREVIEW__.sendMessage(
+                            "theme-applied",
+                            { timestamp: Date.now(), isDark: isDark },
+                        );
+                    }
+                }
+
+                if (event.data && event.data.type === "navigate-to-route") {
+                    var route = event.data.route;
+                    if (route) {
+                        if (route === "/") {
+                            if (window.location.hash) {
+                                history.pushState(
+                                    null,
+                                    "",
+                                    window.location.pathname +
+                                        window.location.search,
+                                );
+                                window.dispatchEvent(
+                                    new HashChangeEvent("hashchange"),
+                                );
+                            }
+                        } else {
+                            var newHash = "#" + route;
+                            if (window.location.hash !== newHash) {
+                                window.location.hash = route;
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Page lifecycle
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", function () {
+                    window.__SUPERDESIGN_PREVIEW__.ready();
+                });
+            } else {
+                window.__SUPERDESIGN_PREVIEW__.ready();
+            }
+
+            function onPageFullyLoaded() {
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () {
+                        setTimeout(function () {
+                            window.__SUPERDESIGN_PREVIEW__.sendMessage(
+                                "loaded",
+                                { timestamp: Date.now() },
+                            );
+                        }, 1500);
+                        // Auto-capture disabled for this preview type
+                    });
+                });
+            }
+
+            if (document.readyState === "complete") {
+                onPageFullyLoaded();
+            } else {
+                window.addEventListener("load", onPageFullyLoaded);
+            }
+        </script>
+        <script type="module">
+            window.addEventListener("error", function (event) {
+                var msg = event.message || "";
+                var name =
+                    (event.error && event.error.name) ||
+                    msg.split(":")[0] ||
+                    "";
+                if (
+                    name === "HierarchyRequestError" ||
+                    msg.includes("Failed to execute 'appendChild' on 'Node'")
+                )
+                    return;
+                if (window.__SUPERDESIGN_PREVIEW__) {
+                    var err = event.error;
+                    window.__SUPERDESIGN_PREVIEW__.sendMessage("error", {
+                        message: event.message,
+                        filename: event.filename,
+                        lineno: event.lineno,
+                        colno: event.colno,
+                        name: (err && err.name) || name || "Error",
+                        stack: (err && err.stack) || null,
+                    });
+                }
+            });
+            window.addEventListener("unhandledrejection", function (event) {
+                var reason = event.reason;
+                var msg =
+                    (reason && reason.message) ||
+                    (typeof reason === "string" ? reason : "");
+                var name = (reason && reason.name) || "UnhandledRejection";
+                if (
+                    name === "HierarchyRequestError" ||
+                    msg.includes("Failed to execute 'appendChild' on 'Node'")
+                )
+                    return;
+                if (window.__SUPERDESIGN_PREVIEW__) {
+                    window.__SUPERDESIGN_PREVIEW__.sendMessage(
+                        "unhandled-rejection",
+                        {
+                            reason:
+                                (reason && reason.message) || String(reason),
+                            name: name,
+                            stack: (reason && reason.stack) || null,
+                        },
+                    );
+                }
+            });
+        </script>
+        <script type="module">
+            import "/__visual-edit-bridge/iframe-runtime.mjs?v=a57a0939";
+        </script>
+        <script src="https://cdn.jsdelivr.net/npm/petite-vue@0.4.1/dist/petite-vue.iife.js"></script>
+        <script type="module">
+            (function () {
+                "use strict";
+
+                var MAX_RENDER_DEPTH = 5;
+
+                function showPage() {
+                    document.body.classList.add("sd-ready");
+                }
+
+                var componentRegistry = new Map();
+                var instanceRegistry = new Map();
+                var API_BASE = "https://api.superdesign.dev";
+                var DRAFT_ID = "8be95170-0d55-4fd2-843a-1d72e39385cf";
+
+                function buildDefaultProps(definition) {
+                    var defaultProps = {};
+                    var props = definition.props;
+                    if (!props || !Array.isArray(props)) return defaultProps;
+                    for (var i = 0; i < props.length; i++) {
+                        var prop = props[i];
+                        if (prop.defaultValue === undefined) continue;
+                        var path = prop.name.split(".");
+                        var current = defaultProps;
+                        for (var j = 0; j < path.length - 1; j++) {
+                            var key = path[j];
+                            if (
+                                !(key in current) ||
+                                typeof current[key] !== "object" ||
+                                current[key] === null
+                            ) {
+                                current[key] = {};
+                            }
+                            current = current[key];
+                        }
+                        current[path[path.length - 1]] = prop.defaultValue;
+                    }
+                    return defaultProps;
+                }
+
+                function deepMerge(target, source) {
+                    var result = Object.assign({}, target);
+                    for (var key in source) {
+                        if (!source.hasOwnProperty(key)) continue;
+                        if (
+                            source[key] &&
+                            typeof source[key] === "object" &&
+                            !Array.isArray(source[key]) &&
+                            result[key] &&
+                            typeof result[key] === "object" &&
+                            !Array.isArray(result[key])
+                        ) {
+                            result[key] = deepMerge(result[key], source[key]);
+                        } else {
+                            result[key] = source[key];
+                        }
+                    }
+                    return result;
+                }
+
+                function registerComponent(id, definition) {
+                    componentRegistry.set(id, definition);
+                    console.log("[SDComponent] Registered component:", id);
+                }
+
+                function renderComponent(element, depth) {
+                    depth = depth || 0;
+                    var componentId =
+                        element.getAttribute("componentid") ||
+                        element.getAttribute("ref");
+                    var instanceId = element.getAttribute("instance");
+                    var propsAttr = element.getAttribute("props");
+
+                    if (!componentId) {
+                        console.warn(
+                            "[SDComponent] Missing componentId attribute on sd-component",
+                        );
+                        return;
+                    }
+
+                    if (depth >= MAX_RENDER_DEPTH) {
+                        console.warn(
+                            "[SDComponent] Max render depth reached for:",
+                            componentId,
+                        );
+                        element.setAttribute("data-error", "max-depth");
+                        return;
+                    }
+
+                    var definition = componentRegistry.get(componentId);
+                    if (!definition) {
+                        console.warn(
+                            "[SDComponent] Component not found:",
+                            componentId,
+                        );
+                        element.setAttribute("data-pending", "true");
+                        return;
+                    }
+
+                    var instanceProps = {};
+                    if (propsAttr) {
+                        try {
+                            instanceProps = JSON.parse(propsAttr);
+                        } catch (e) {
+                            console.warn(
+                                "[SDComponent] Invalid props JSON:",
+                                propsAttr,
+                            );
+                        }
+                    }
+
+                    var defaultProps = buildDefaultProps(definition);
+                    var finalProps = deepMerge(defaultProps, instanceProps);
+
+                    element.innerHTML = definition.htmlContent;
+
+                    if (window.PetiteVue) {
+                        finalProps.$emit = function (eventName, payload) {
+                            if (
+                                payload &&
+                                typeof payload === "object" &&
+                                payload.href
+                            ) {
+                                window.location.href = payload.href;
+                                return;
+                            }
+                            var customEvent = new CustomEvent(
+                                "sd-" + eventName,
+                                {
+                                    detail: payload,
+                                    bubbles: true,
+                                    composed: true,
+                                },
+                            );
+                            element.dispatchEvent(customEvent);
+                        };
+                        window.PetiteVue.createApp(finalProps).mount(element);
+                    } else {
+                        console.warn(
+                            "[SDComponent] Petite-Vue not loaded, template syntax will not be resolved",
+                        );
+                    }
+
+                    instanceRegistry.set(instanceId, {
+                        componentId: componentId,
+                        element: element,
+                        props: finalProps,
+                        version: definition.version,
+                    });
+
+                    element.removeAttribute("data-pending");
+                    element.setAttribute("data-rendered", "true");
+                    element.setAttribute(
+                        "data-version",
+                        String(definition.version),
+                    );
+                    console.log(
+                        "[SDComponent] Rendered:",
+                        componentId,
+                        instanceId,
+                    );
+
+                    // Render any nested sd-component children that were just injected
+                    var nestedElements = element.querySelectorAll(
+                        "sd-component[componentid], sd-component[ref]",
+                    );
+                    if (nestedElements.length > 0) {
+                        var missingIds = [];
+                        nestedElements.forEach(function (nested) {
+                            var nestedId =
+                                nested.getAttribute("componentid") ||
+                                nested.getAttribute("ref");
+                            if (nestedId && !componentRegistry.has(nestedId)) {
+                                missingIds.push(nestedId);
+                            }
+                        });
+
+                        if (missingIds.length > 0) {
+                            // Fetch missing nested components, then render
+                            loadComponentsByIds(missingIds).then(function () {
+                                nestedElements.forEach(function (nested) {
+                                    if (!nested.getAttribute("data-rendered")) {
+                                        renderComponent(nested, depth + 1);
+                                    }
+                                });
+                            });
+                        } else {
+                            // All nested definitions already loaded — render immediately
+                            nestedElements.forEach(function (nested) {
+                                if (!nested.getAttribute("data-rendered")) {
+                                    renderComponent(nested, depth + 1);
+                                }
+                            });
+                        }
+                    }
+                }
+
+                function updateComponentInstances(componentId) {
+                    var elements = document.querySelectorAll(
+                        'sd-component[componentid="' +
+                            componentId +
+                            '"], sd-component[ref="' +
+                            componentId +
+                            '"]',
+                    );
+                    elements.forEach(function (el) {
+                        renderComponent(el);
+                    });
+                }
+
+                function initializeComponents() {
+                    var elements = document.querySelectorAll(
+                        "sd-component[componentid], sd-component[ref]",
+                    );
+                    elements.forEach(function (el) {
+                        if (!el.getAttribute("data-rendered")) {
+                            renderComponent(el);
+                        }
+                    });
+                }
+
+                async function loadComponentsByIds(ids) {
+                    if (!ids || ids.length === 0) return;
+                    // Deduplicate and filter already-loaded
+                    var uniqueIds = ids.filter(function (id, i, arr) {
+                        return (
+                            arr.indexOf(id) === i && !componentRegistry.has(id)
+                        );
+                    });
+                    if (uniqueIds.length === 0) return;
+
+                    try {
+                        console.log(
+                            "[SDComponent] Batch loading components:",
+                            uniqueIds,
+                        );
+                        var response = await fetch(
+                            API_BASE + "/v1/design-drafts/components/batch",
+                            {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({
+                                    componentIds: uniqueIds,
+                                }),
+                            },
+                        );
+                        if (!response.ok)
+                            throw new Error(
+                                "Batch load failed: " + response.status,
+                            );
+                        var components = await response.json();
+                        console.log(
+                            "[SDComponent] Batch loaded",
+                            components.length,
+                            "components",
+                        );
+                        components.forEach(function (comp) {
+                            registerComponent(comp.id, comp);
+                        });
+                    } catch (error) {
+                        console.error(
+                            "[SDComponent] Failed to batch load components:",
+                            error,
+                        );
+                    }
+                }
+
+                async function loadComponentsForDraft() {
+                    if (!DRAFT_ID) {
+                        console.warn("[SDComponent] No draft ID configured");
+                        showPage();
+                        return;
+                    }
+                    try {
+                        console.log(
+                            "[SDComponent] Loading components for draft:",
+                            DRAFT_ID,
+                        );
+                        var response = await fetch(
+                            API_BASE +
+                                "/v1/design-drafts/" +
+                                DRAFT_ID +
+                                "/components",
+                            {
+                                method: "GET",
+                                headers: { "Content-Type": "application/json" },
+                            },
+                        );
+                        if (!response.ok)
+                            throw new Error(
+                                "Failed to load components: " + response.status,
+                            );
+                        var components = await response.json();
+                        console.log(
+                            "[SDComponent] Loaded",
+                            components.length,
+                            "components",
+                        );
+                        components.forEach(function (comp) {
+                            registerComponent(comp.id, comp);
+                        });
+                        initializeComponents();
+                        showPage();
+                    } catch (error) {
+                        console.error(
+                            "[SDComponent] Failed to load components:",
+                            error,
+                        );
+                        showPage();
+                    }
+                }
+
+                function findReferencedComponents() {
+                    var elements = document.querySelectorAll(
+                        "sd-component[componentid], sd-component[ref]",
+                    );
+                    var ids = new Set();
+                    elements.forEach(function (el) {
+                        var ref =
+                            el.getAttribute("componentid") ||
+                            el.getAttribute("ref");
+                        if (ref) ids.add(ref);
+                    });
+                    return Array.from(ids);
+                }
+
+                window.__SD_COMPONENTS__ = {
+                    register: registerComponent,
+                    render: renderComponent,
+                    update: updateComponentInstances,
+                    loadForDraft: loadComponentsForDraft,
+                    loadByIds: loadComponentsByIds,
+                    init: initializeComponents,
+                    findRefs: findReferencedComponents,
+                    getRegistry: function () {
+                        return componentRegistry;
+                    },
+                    getInstances: function () {
+                        return instanceRegistry;
+                    },
+                    getDraftId: function () {
+                        return DRAFT_ID;
+                    },
+                };
+
+                window.addEventListener("message", function (event) {
+                    if (
+                        event.data &&
+                        event.data.type === "SD_COMPONENT_UPDATE"
+                    ) {
+                        var cId = event.data.componentId;
+                        var def = event.data.definition;
+                        if (cId && def) {
+                            registerComponent(cId, def);
+                            updateComponentInstances(cId);
+                        }
+                    }
+                    if (
+                        event.data &&
+                        event.data.type === "SD_COMPONENTS_REGISTER"
+                    ) {
+                        var comps = event.data.components;
+                        if (Array.isArray(comps)) {
+                            comps.forEach(function (c) {
+                                registerComponent(c.id, c);
+                            });
+                            initializeComponents();
+                        }
+                    }
+                });
+
+                function bootComponents() {
+                    // Pre-register components from __SD_COMPONENT_PRELOAD__ (injected by backend for standalone previews)
+                    if (
+                        window.__SD_COMPONENT_PRELOAD__ &&
+                        Array.isArray(window.__SD_COMPONENT_PRELOAD__)
+                    ) {
+                        console.log(
+                            "[SDComponent] Pre-registering",
+                            window.__SD_COMPONENT_PRELOAD__.length,
+                            "preloaded components",
+                        );
+                        window.__SD_COMPONENT_PRELOAD__.forEach(
+                            function (comp) {
+                                registerComponent(comp.id, comp);
+                            },
+                        );
+                    }
+
+                    var refs = findReferencedComponents();
+                    var unloaded = refs.filter(function (id) {
+                        return !componentRegistry.has(id);
+                    });
+
+                    if (unloaded.length > 0) {
+                        if (DRAFT_ID) {
+                            loadComponentsForDraft();
+                        } else {
+                            // No draft ID — try batch loading the missing IDs directly
+                            loadComponentsByIds(unloaded).then(function () {
+                                initializeComponents();
+                                showPage();
+                            });
+                        }
+                    } else if (refs.length > 0) {
+                        // All components already registered (e.g. from preload) — render immediately
+                        initializeComponents();
+                        showPage();
+                    } else {
+                        showPage();
+                    }
+                }
+
+                if (document.readyState === "loading") {
+                    document.addEventListener(
+                        "DOMContentLoaded",
+                        bootComponents,
+                    );
+                } else {
+                    bootComponents();
+                }
+
+                var observer = new MutationObserver(function (mutations) {
+                    var hasNew = false;
+                    mutations.forEach(function (m) {
+                        m.addedNodes.forEach(function (node) {
+                            if (node.nodeType === 1) {
+                                if (node.tagName === "SD-COMPONENT") {
+                                    hasNew = true;
+                                } else if (node.querySelector) {
+                                    if (
+                                        node.querySelectorAll(
+                                            "sd-component[componentid], sd-component[ref]",
+                                        ).length > 0
+                                    )
+                                        hasNew = true;
+                                }
+                            }
+                        });
+                    });
+                    if (hasNew) {
+                        var refs = findReferencedComponents();
+                        var unloaded = refs.filter(function (id) {
+                            return !componentRegistry.has(id);
+                        });
+                        if (unloaded.length > 0) {
+                            loadComponentsByIds(unloaded).then(function () {
+                                initializeComponents();
+                            });
+                        } else {
+                            initializeComponents();
+                        }
+                    }
+                });
+                observer.observe(document.body, {
+                    childList: true,
+                    subtree: true,
+                });
+
+                console.log("[SDComponent] Runtime initialized");
+            })();
+        </script>
+    </head>
+    <body>
+        <div
+            class="min-h-screen bg-bg flex flex-col items-center justify-start overflow-x-hidden"
+        >
+            <!-- Sticky Navigation -->
+            <nav
+                class="fixed top-0 w-full z-50 h-[80px] bg-bg nav-blur border-b border-dark/5"
+            >
+                <div
+                    class="max-w-[1440px] mx-auto px-8 h-full flex items-center justify-between"
+                >
+                    <a
+                        id="nav-brand-logo"
+                        href="#"
+                        class="font-clash font-bold tracking-clash text-2xl uppercase text-dark"
+                    >
+                        Tutova
+                    </a>
+
+                    <div class="hidden md:flex items-center gap-12">
+                        <a
+                            id="nav-link-works"
+                            href="#lucrari"
+                            class="text-[14px] uppercase font-medium tracking-wide text-dark hover:text-gray-400 transition-colors duration-120"
+                            >Lucrări</a
+                        >
+                        <a
+                            id="nav-link-process"
+                            href="#proces"
+                            class="text-[14px] uppercase font-medium tracking-wide text-dark hover:text-gray-400 transition-colors duration-120"
+                            >Proces</a
+                        >
+                        <a
+                            id="nav-link-journal"
+                            href="#jurnal"
+                            class="text-[14px] uppercase font-medium tracking-wide text-dark hover:text-gray-400 transition-colors duration-120"
+                            >Jurnal</a
+                        >
+                    </div>
+
+                    <a
+                        id="nav-cta-contact"
+                        href="#contact"
+                        class="px-6 py-3 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+                    >
+                        Contact
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content Wrapper -->
+            <main class="w-full max-w-[1440px] mx-auto px-4 sm:px-8">
+                <!-- Hero Section -->
+                <section
+                    class="relative w-full h-[100vh] flex items-center justify-center pt-[80px] overflow-hidden"
+                >
+                    <!-- Floating Background Images -->
+                    <div
+                        class="absolute inset-0 pointer-events-none -z-50 opacity-25"
+                    >
+                        <img
+                            src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=600&q=80"
+                            alt=""
+                            class="absolute top-[10%] left-[2%] md:left-[10%] w-[250px] md:w-[350px] h-[350px] md:h-[450px] object-cover grayscale blur-[2px] float-img-1 rounded-sm"
+                            onerror="
+                                this.onerror = null;
+                                this.src =
+                                    'https://placehold.co/600x400/1a1a1a/888?text=Image';
+                            "
+                        />
+                        <img
+                            src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?w=600&q=80"
+                            alt=""
+                            class="absolute top-[15%] right-[2%] md:right-[8%] w-[200px] md:w-[280px] h-[300px] md:h-[380px] object-cover grayscale blur-[3px] float-img-2 rounded-full"
+                            onerror="
+                                this.onerror = null;
+                                this.src =
+                                    'https://placehold.co/600x400/1a1a1a/888?text=Image';
+                            "
+                        />
+                        <img
+                            src="https://images.unsplash.com/photo-1605380598177-d68f7051a221?w=600&q=80"
+                            alt=""
+                            class="absolute bottom-[5%] left-[5%] md:left-[15%] w-[280px] md:w-[400px] h-[200px] md:h-[280px] object-cover grayscale blur-[2px] float-img-3 rounded-sm"
+                            onerror="
+                                this.onerror = null;
+                                this.src =
+                                    'https://placehold.co/600x400/1a1a1a/888?text=Image';
+                            "
+                        />
+                        <img
+                            src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?w=600&q=80"
+                            alt=""
+                            class="absolute bottom-[10%] right-[2%] md:right-[12%] w-[220px] md:w-[300px] h-[300px] md:h-[400px] object-cover grayscale blur-[2px] float-img-4 rounded-sm"
+                            onerror="
+                                this.onerror = null;
+                                this.src =
+                                    'https://placehold.co/600x400/1a1a1a/888?text=Image';
+                            "
+                        />
+                        <img
+                            src="https://images.unsplash.com/photo-1592078615290-033ee584e267?w=600&q=80"
+                            alt=""
+                            class="absolute top-[40%] left-[55%] w-[350px] h-[250px] object-cover grayscale opacity-60 blur-[4px] float-img-5 rounded-full hidden md:block"
+                            onerror="
+                                this.onerror = null;
+                                this.src =
+                                    'https://placehold.co/600x400/1a1a1a/888?text=Image';
+                            "
+                        />
+                    </div>
+
+                    <div
+                        class="relative inline-flex flex-col items-center font-clash font-bold leading-[0.85] tracking-clash text-[14vw] lg:text-[150px] text-center uppercase select-none z-10"
+                    >
+                        <!-- Echo Stack Background Layers -->
+                        <div
+                            class="absolute text-echo-4 -top-[0.16em] -left-[0.16em] -z-40 pointer-events-none"
+                        >
+                            ATELIER<br />TAMPLARIE
+                        </div>
+                        <div
+                            class="absolute text-echo-3 -top-[0.12em] -left-[0.12em] -z-30 pointer-events-none"
+                        >
+                            ATELIER<br />TAMPLARIE
+                        </div>
+                        <div
+                            class="absolute text-echo-2 -top-[0.08em] -left-[0.08em] -z-20 pointer-events-none"
+                        >
+                            ATELIER<br />TAMPLARIE
+                        </div>
+                        <div
+                            class="absolute text-echo-1 -top-[0.04em] -left-[0.04em] -z-10 pointer-events-none"
+                        >
+                            ATELIER<br />TAMPLARIE
+                        </div>
+                        <!-- Foreground -->
+                        <div class="relative text-dark">
+                            ATELIER<br />TAMPLARIE
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Philosophy Section -->
+                <section
+                    id="proces"
+                    class="py-24 md:py-32 w-full flex flex-col items-center"
+                >
+                    <div class="w-px h-32 bg-gray-800/10 mb-16"></div>
+                    <h2
+                        class="font-clash font-bold text-4xl md:text-5xl lg:text-6xl text-center leading-[1.1] tracking-clash max-w-4xl text-dark mb-24"
+                    >
+                        RESPECT ABSOLUT PENTRU
+                        <span
+                            class="font-gambetta italic font-normal text-gray-800"
+                            >FIBRĂ</span
+                        >
+                        ȘI PENTRU TIMPUL ACORDAT DETALIILOR.
+                    </h2>
+
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-3 gap-[32px] w-full max-w-5xl"
+                    >
+                        <div class="flex flex-col gap-4">
+                            <h3
+                                class="font-clash font-bold text-2xl tracking-clash text-dark uppercase"
+                            >
+                                Tradiție
+                            </h3>
+                            <p class="text-gray-500 text-base leading-relaxed">
+                                Păstrăm metodele clasice de tâmplărie, transmise
+                                din generație în generație. Fiecare tăietură
+                                onorează istoria meșteșugului nostru și pasiunea
+                                pentru lucrurile făcute să dureze o viață.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3
+                                class="font-clash font-bold text-2xl tracking-clash text-dark uppercase"
+                            >
+                                Material
+                            </h3>
+                            <p class="text-gray-500 text-base leading-relaxed">
+                                Selecționăm cu strictețe esențe tari, indigene.
+                                Respectăm ritmul natural de uscare și
+                                particularitățile fiecărei scânduri în parte,
+                                evidențiind frumusețea brută a lemnului masiv.
+                            </p>
+                        </div>
+                        <div class="flex flex-col gap-4">
+                            <h3
+                                class="font-clash font-bold text-2xl tracking-clash text-dark uppercase"
+                            >
+                                Precizie
+                            </h3>
+                            <p class="text-gray-500 text-base leading-relaxed">
+                                Îmbinăm perfect tehnicile manuale de sculptură
+                                și finisare cu precizia milimetrică a uneltelor
+                                moderne. Rezultatul este un mobilier echilibrat,
+                                care sfidează timpul și uzura zilnică.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Showcase Grid -->
+                <section id="lucrari" class="py-24 w-full">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 w-full">
+                        <div
+                            class="col-span-1 md:col-span-8 h-[500px] md:h-[600px] rounded-sm overflow-hidden relative hover-trigger bg-gray-200"
+                        >
+                            <img
+                                src="https://images.unsplash.com/photo-1592078615290-033ee584e267?q=80&w=2000&auto=format&fit=crop"
+                                alt="Masă din lemn masiv"
+                                class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                                onerror="
+                                    this.onerror = null;
+                                    this.src =
+                                        'https://placehold.co/2000x400/1a1a1a/888?text=Image';
+                                "
+                            />
+                            <div
+                                class="absolute bottom-8 left-8 bg-bg px-4 py-2 uppercase text-[12px] tracking-widest font-bold"
+                            >
+                                Masă Sufragerie / Nuc
+                            </div>
+                        </div>
+
+                        <div
+                            class="col-span-1 md:col-span-4 h-[500px] md:h-[600px] rounded-full overflow-hidden relative hover-trigger group bg-gray-200 cursor-pointer"
+                        >
+                            <img
+                                src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?q=80&w=1000&auto=format&fit=crop"
+                                alt="Detaliu scaun"
+                                class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                                onerror="
+                                    this.onerror = null;
+                                    this.src =
+                                        'https://placehold.co/1000x400/1a1a1a/888?text=Image';
+                                "
+                            />
+                            <div
+                                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10"
+                            >
+                                <div
+                                    class="w-24 h-24 rounded-full border border-bg flex items-center justify-center bg-dark/20 backdrop-blur-sm"
+                                >
+                                    <span
+                                        class="text-bg text-[10px] uppercase tracking-widest"
+                                        >Vezi fibra</span
+                                    >
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="col-span-1 md:col-span-5 aspect-square rounded-full overflow-hidden relative hover-trigger bg-gray-200 mt-0 md:-mt-16"
+                        >
+                            <img
+                                src="https://images.unsplash.com/photo-1605380598177-d68f7051a221?q=80&w=1000&auto=format&fit=crop"
+                                alt="Îmbinare coadă de rândunică"
+                                class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                                onerror="
+                                    this.onerror = null;
+                                    this.src =
+                                        'https://placehold.co/1000x400/1a1a1a/888?text=Image';
+                                "
+                            />
+                            <div
+                                class="absolute bottom-16 left-1/2 -translate-x-1/2 bg-bg px-4 py-2 uppercase text-[12px] tracking-widest font-bold whitespace-nowrap"
+                            >
+                                Îmbinare Tradițională
+                            </div>
+                        </div>
+
+                        <div
+                            class="col-span-1 md:col-span-7 h-[400px] md:h-[500px] rounded-sm overflow-hidden relative hover-trigger bg-gray-200 mt-8"
+                        >
+                            <img
+                                src="https://images.unsplash.com/photo-1540569014015-19a7be504e3a?q=80&w=2000&auto=format&fit=crop"
+                                alt="Atelier"
+                                class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                                onerror="
+                                    this.onerror = null;
+                                    this.src =
+                                        'https://placehold.co/2000x400/1a1a1a/888?text=Image';
+                                "
+                            />
+                            <div
+                                class="absolute top-8 right-8 bg-bg px-4 py-2 uppercase text-[12px] tracking-widest font-bold"
+                            >
+                                Atelierul în acțiune
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- Bespoke Service Cards -->
+            <section class="w-full border-t border-t-gray-800/10 mt-16">
+                <div class="max-w-[1440px] mx-auto">
+                    <div class="grid grid-cols-1 md:grid-cols-3">
+                        <div
+                            class="p-12 md:p-16 border-b md:border-b-0 md:border-r border-gray-800/10 hover:bg-white transition-colors duration-500 group flex flex-col"
+                        >
+                            <div
+                                class="w-16 h-16 border border-gray-800/20 flex items-center justify-center mb-12 group-hover:rotate-[12deg] transition-transform duration-500 bg-bg"
+                            >
+                                <svg
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    class="text-dark"
+                                >
+                                    <path d="M12 2L19 22H5L12 2Z" />
+                                    <path d="M8 15H16" />
+                                </svg>
+                            </div>
+                            <h3
+                                class="font-clash font-bold text-3xl tracking-clash text-dark uppercase mb-6"
+                            >
+                                Mobilă la<br />comandă
+                            </h3>
+                            <p class="text-gray-500 mb-12 flex-grow">
+                                Proiectăm și executăm piese unice, perfect
+                                adaptate spațiului și viziunii tale. De la mese
+                                de dining masive la dulapuri integrate
+                                minimalist.
+                            </p>
+                            <a
+                                id="service-cta-furniture"
+                                href="#contact"
+                                class="inline-flex items-center gap-2 uppercase tracking-wide font-bold text-[14px] text-dark group-hover:text-gray-500 transition-colors"
+                            >
+                                Comandă lucrare
+                                <iconify-icon
+                                    icon="lucide:arrow-right"
+                                    class="text-lg"
+                                ></iconify-icon>
+                            </a>
+                        </div>
+
+                        <div
+                            class="p-12 md:p-16 border-b md:border-b-0 md:border-r border-gray-800/10 hover:bg-white transition-colors duration-500 group flex flex-col"
+                        >
+                            <div
+                                class="w-16 h-16 border border-gray-800/20 flex items-center justify-center mb-12 group-hover:rotate-[12deg] transition-transform duration-500 bg-bg"
+                            >
+                                <svg
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    class="text-dark"
+                                >
+                                    <rect x="3" y="8" width="18" height="8" />
+                                    <line x1="15" y1="2" x2="9" y2="16" />
+                                </svg>
+                            </div>
+                            <h3
+                                class="font-clash font-bold text-3xl tracking-clash text-dark uppercase mb-6"
+                            >
+                                Restaurare<br />obiecte
+                            </h3>
+                            <p class="text-gray-500 mb-12 flex-grow">
+                                Readucem la viață piesele de mobilier vechi.
+                                Curățare atentă, consolidare structurală și
+                                finisare tradițională cu uleiuri naturale.
+                            </p>
+                            <a
+                                id="service-cta-restoration"
+                                href="#contact"
+                                class="inline-flex items-center gap-2 uppercase tracking-wide font-bold text-[14px] text-dark group-hover:text-gray-500 transition-colors"
+                            >
+                                Programează evaluare
+                                <iconify-icon
+                                    icon="lucide:arrow-right"
+                                    class="text-lg"
+                                ></iconify-icon>
+                            </a>
+                        </div>
+
+                        <div
+                            class="p-12 md:p-16 border-b md:border-b-0 border-gray-800/10 hover:bg-white transition-colors duration-500 group flex flex-col"
+                        >
+                            <div
+                                class="w-16 h-16 border border-gray-800/20 flex items-center justify-center mb-12 group-hover:rotate-[12deg] transition-transform duration-500 bg-bg"
+                            >
+                                <svg
+                                    width="24"
+                                    height="24"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    class="text-dark"
+                                >
+                                    <circle cx="12" cy="12" r="4" />
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"
+                                        stroke-dasharray="4 4"
+                                    />
+                                </svg>
+                            </div>
+                            <h3
+                                class="font-clash font-bold text-3xl tracking-clash text-dark uppercase mb-6"
+                            >
+                                Îmbinări<br />tradiționale
+                            </h3>
+                            <p class="text-gray-500 mb-12 flex-grow">
+                                Arhitectură de interior și structuri realizate
+                                exclusiv prin îmbinări din lemn, fără elemente
+                                de fixare metalice. O declarație de meșteșug.
+                            </p>
+                            <a
+                                id="service-cta-traditional"
+                                href="#contact"
+                                class="inline-flex items-center gap-2 uppercase tracking-wide font-bold text-[14px] text-dark group-hover:text-gray-500 transition-colors"
+                            >
+                                Află detalii
+                                <iconify-icon
+                                    icon="lucide:arrow-right"
+                                    class="text-lg"
+                                ></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Footer -->
+            <footer
+                id="contact"
+                class="w-full bg-[#1e1e1e] pt-24 pb-12 mt-auto border-t-[0.5px] border-[#f6f6f6]/5"
+            >
+                <div
+                    class="max-w-[1440px] mx-auto px-8 grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8"
+                >
+                    <div class="col-span-1 flex flex-col gap-6">
+                        <div
+                            class="font-clash font-bold text-2xl tracking-clash uppercase text-[#f6f6f6]"
+                        >
+                            Tutova
+                        </div>
+                        <p class="text-[#f6f6f6]/60 text-sm leading-relaxed">
+                            Atelier Tutova – atelier de prelucrare a lemnului.
+                            Creat cu pasiune pentru durabilitate, estetică
+                            minimalistă și meșteșug autentic.
+                        </p>
+                    </div>
+
+                    <div class="col-span-1 flex flex-col gap-4">
+                        <h4
+                            class="text-[#f6f6f6] uppercase tracking-widest text-[12px] font-bold mb-2 opacity-50"
+                        >
+                            Navigație
+                        </h4>
+                        <a
+                            id="footer-nav-works"
+                            href="#lucrari"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors uppercase"
+                            >Lucrări</a
+                        >
+                        <a
+                            id="footer-nav-process"
+                            href="#proces"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors uppercase"
+                            >Proces</a
+                        >
+                        <a
+                            id="footer-nav-journal"
+                            href="#jurnal"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors uppercase"
+                            >Jurnal</a
+                        >
+                        <a
+                            id="footer-nav-contact"
+                            href="#contact"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors uppercase"
+                            >Contact</a
+                        >
+                    </div>
+
+                    <div class="col-span-1 flex flex-col gap-4">
+                        <h4
+                            class="text-[#f6f6f6] uppercase tracking-widest text-[12px] font-bold mb-2 opacity-50"
+                        >
+                            Companie
+                        </h4>
+                        <a
+                            id="footer-legal-terms"
+                            href="#"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors"
+                            >Termeni și Condiții</a
+                        >
+                        <a
+                            id="footer-legal-privacy"
+                            href="#"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors"
+                            >Politica de Confidențialitate</a
+                        >
+                        <a
+                            id="footer-legal-cookies"
+                            href="#"
+                            class="text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors"
+                            >Politica de Cookies</a
+                        >
+                    </div>
+
+                    <div class="col-span-1 flex flex-col gap-4">
+                        <h4
+                            class="text-[#f6f6f6] uppercase tracking-widest text-[12px] font-bold mb-2 opacity-50"
+                        >
+                            Contact
+                        </h4>
+                        <a
+                            id="footer-email-link"
+                            href="mailto:salut@ateliertutova.ro"
+                            class="flex items-center gap-3 text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors"
+                        >
+                            <iconify-icon
+                                icon="lucide:mail"
+                                class="text-lg"
+                            ></iconify-icon
+                            >salut@ateliertutova.ro
+                        </a>
+                        <a
+                            id="footer-phone-link"
+                            href="tel:+40700000000"
+                            class="flex items-center gap-3 text-[#f6f6f6]/60 hover:text-[#f6f6f6] text-sm transition-colors"
+                        >
+                            <iconify-icon
+                                icon="lucide:phone"
+                                class="text-lg"
+                            ></iconify-icon
+                            >+40 700 000 000
+                        </a>
+                        <div
+                            class="flex items-start gap-3 text-[#f6f6f6]/60 text-sm mt-2"
+                        >
+                            <iconify-icon
+                                icon="lucide:map-pin"
+                                class="text-lg mt-0.5"
+                            ></iconify-icon>
+                            <span
+                                >Strada Lemnarilor Nr. 14,<br />București,
+                                România</span
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    class="max-w-[1440px] mx-auto px-8 mt-24 pt-8 border-t border-[#f6f6f6]/10 flex flex-col md:flex-row items-center justify-between text-[12px] text-[#f6f6f6]/40"
+                >
+                    <p>
+                        &copy; 2024 Atelier Tutova. Toate drepturile rezervate.
+                    </p>
+                    <p class="mt-2 md:mt-0 uppercase tracking-widest">
+                        Meșteșugit în România
+                    </p>
+                </div>
+            </footer>
+        </div>
+    </body>
+</html>

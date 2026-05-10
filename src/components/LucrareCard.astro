@@ -1,0 +1,69 @@
+---
+import type { Lucrare } from "../data/lucrari";
+
+export interface Props {
+    lucrare: Lucrare;
+    rounded?: "sm" | "full";
+    aspect?: string;
+    eager?: boolean;
+}
+const {
+    lucrare,
+    rounded = "sm",
+    aspect = "h-[420px] md:h-[520px]",
+    eager = false,
+} = Astro.props;
+
+const radius = rounded === "full" ? "rounded-[40px]" : "rounded-sm";
+---
+
+<a
+    href={`/lucrari/${lucrare.slug}`}
+    class:list={[
+        "reveal group block relative overflow-hidden hover-trigger bg-gray-200/50 cursor-pointer",
+        radius,
+        aspect,
+    ]}
+    aria-label={`Vezi proiectul: ${lucrare.title}`}
+>
+    <img
+        src={lucrare.cover}
+        alt={lucrare.title}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        class="w-full h-full object-cover grayscale-[20%] reveal-img"
+    />
+    <div
+        class="absolute inset-0 bg-gradient-to-t from-dark/40 via-dark/0 to-dark/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+    >
+    </div>
+    <div class="absolute top-6 left-6 flex flex-wrap gap-2">
+        <span
+            class="bg-bg/95 px-3 py-1 uppercase text-[10px] tracking-widest font-bold text-dark"
+        >
+            {lucrare.category}
+        </span>
+    </div>
+    <div
+        class="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-4"
+    >
+        <div>
+            <h3
+                class="font-clash font-bold text-2xl md:text-3xl tracking-clash uppercase text-dark"
+            >
+                <span
+                    class="bg-bg/95 px-3 py-1 inline-block leading-snug"
+                >
+                    {lucrare.title}
+                </span>
+            </h3>
+            <p
+                class="mt-2 text-[11px] uppercase tracking-widest font-bold text-dark"
+            >
+                <span class="bg-bg/95 px-3 py-1 inline-block">
+                    {lucrare.material} · {lucrare.year}
+                </span>
+            </p>
+        </div>
+    </div>
+</a>

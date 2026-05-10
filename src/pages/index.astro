@@ -1,0 +1,73 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import PhilosophySection from "../components/PhilosophySection.astro";
+import ShowcaseGrid from "../components/ShowcaseGrid.astro";
+import ServiceCards from "../components/ServiceCards.astro";
+import { LUCRARI } from "../data/lucrari";
+import { SITE } from "../data/site";
+
+const showcaseItems = LUCRARI.slice(0, 4);
+
+const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: SITE.lang,
+};
+---
+
+<Layout
+    description={SITE.description}
+    keywords={SITE.keywords}
+    jsonLd={websiteSchema}
+>
+    <Hero />
+
+    <PhilosophySection id="filosofie" />
+
+    <ShowcaseGrid items={showcaseItems} id="lucrari-selectate" />
+
+    <section class="py-24 w-full max-w-screen-xl mx-auto px-6 sm:px-8">
+        <div class="reveal text-center flex flex-col items-center mb-16">
+            <h2
+                class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase mb-6"
+            >
+                CE OFERIM
+            </h2>
+            <p class="text-gray-500 text-lg max-w-2xl">
+                Servicii complete de tâmplărie — de la consultanță și proiectare
+                până la execuție și finisare tradițională.
+            </p>
+        </div>
+    </section>
+
+    <ServiceCards />
+
+    <section
+        class="py-24 md:py-32 w-full max-w-screen-xl mx-auto px-6 sm:px-8 text-center"
+    >
+        <div class="reveal flex flex-col items-center gap-8">
+            <h2
+                class="font-clash font-bold text-4xl md:text-5xl lg:text-6xl tracking-clash text-dark uppercase max-w-4xl leading-[1.1]"
+            >
+                GATA SĂ ÎNCEPEM UN <span
+                    class="font-gambetta italic font-normal text-gray-800"
+                    >PROIECT</span
+                > ÎMPREUNĂ?
+            </h2>
+            <p class="text-gray-500 text-lg md:text-xl max-w-2xl">
+                Contactează-ne pentru o discuție sinceră despre viziunea ta. Te
+                așteptăm cu o cafea în atelier.
+            </p>
+            <a
+                href="/#contact"
+                class="inline-flex mt-4 px-8 py-4 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+            >
+                Scrie-ne un mesaj
+            </a>
+        </div>
+    </section>
+</Layout>

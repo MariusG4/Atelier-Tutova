@@ -1,0 +1,195 @@
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&f[]=gambetta@400i&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --ease-custom: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.4s;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+::view-transition-old(root) {
+    animation-name: vt-fade-out;
+}
+::view-transition-new(root) {
+    animation-name: vt-fade-in;
+}
+
+@keyframes vt-fade-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+@keyframes vt-fade-in {
+    from {
+        opacity: 0;
+        transform: scale(1.02);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f2f2f2;
+    color: #111111;
+    font-family: "Satoshi", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-clash {
+    font-family: "Clash Display", sans-serif;
+    font-weight: 700;
+}
+
+.font-gambetta {
+    font-family: "Gambetta", serif;
+    font-style: italic;
+}
+
+/* Hide scrollbar – design choice from reference */
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+html,
+body,
+* {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+/* Image reveal hover */
+.reveal-img {
+    transition:
+        transform 700ms var(--ease-custom),
+        filter 700ms var(--ease-custom);
+}
+.hover-trigger:hover .reveal-img {
+    transform: scale(1.05);
+    filter: grayscale(0%);
+}
+
+/* Navigation blur */
+.nav-blur {
+    background-color: rgba(242, 242, 242, 0.9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Reveal on scroll utility */
+.reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.9s var(--ease-custom),
+        transform 0.9s var(--ease-custom);
+    will-change: opacity, transform;
+}
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-delay-1 {
+    transition-delay: 80ms;
+}
+.reveal-delay-2 {
+    transition-delay: 160ms;
+}
+.reveal-delay-3 {
+    transition-delay: 240ms;
+}
+.reveal-delay-4 {
+    transition-delay: 320ms;
+}
+
+/* Reduce motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Selection */
+::selection {
+    background: #111111;
+    color: #f2f2f2;
+}
+
+/* Focus visible */
+:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* Prose for journal posts */
+.prose-tutova {
+    @apply text-gray-500 leading-relaxed text-lg;
+}
+.prose-tutova h2 {
+    @apply font-clash font-bold text-3xl md:text-4xl tracking-clash text-dark uppercase mt-16 mb-6;
+}
+.prose-tutova h3 {
+    @apply font-clash font-bold text-2xl tracking-clash text-dark uppercase mt-12 mb-4;
+}
+.prose-tutova p {
+    @apply mb-6;
+}
+.prose-tutova a {
+    @apply text-dark underline underline-offset-4 decoration-1 hover:decoration-2 transition-all;
+}
+.prose-tutova ul {
+    @apply list-disc pl-6 mb-6 space-y-2;
+}
+.prose-tutova ol {
+    @apply list-decimal pl-6 mb-6 space-y-2;
+}
+.prose-tutova blockquote {
+    @apply border-l-2 border-dark pl-6 my-8 font-gambetta text-2xl text-dark italic;
+}
+.prose-tutova img {
+    @apply rounded-sm my-8 w-full;
+}

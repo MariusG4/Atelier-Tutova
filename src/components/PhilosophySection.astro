@@ -1,0 +1,71 @@
+---
+export interface Pillar {
+    title: string;
+    body: string;
+}
+
+export interface Props {
+    headingBefore?: string;
+    italic?: string;
+    headingAfter?: string;
+    pillars?: Pillar[];
+    id?: string;
+}
+
+const {
+    headingBefore = "RESPECT ABSOLUT PENTRU ",
+    italic = "FIBRĂ",
+    headingAfter = " ȘI PENTRU TIMPUL ACORDAT DETALIILOR.",
+    pillars = [
+        {
+            title: "Tradiție",
+            body: "Păstrăm metodele clasice de tâmplărie, transmise din generație în generație. Fiecare tăietură onorează istoria meșteșugului nostru și pasiunea pentru lucrurile făcute să dureze o viață.",
+        },
+        {
+            title: "Material",
+            body: "Selecționăm cu strictețe esențe tari, indigene. Respectăm ritmul natural de uscare și particularitățile fiecărei scânduri în parte, evidențiind frumusețea brută a lemnului masiv.",
+        },
+        {
+            title: "Precizie",
+            body: "Îmbinăm perfect tehnicile manuale de sculptură și finisare cu precizia milimetrică a uneltelor moderne. Rezultatul este un mobilier echilibrat, care sfidează timpul și uzura zilnică.",
+        },
+    ],
+    id,
+} = Astro.props;
+---
+
+<section
+    id={id}
+    class="py-24 md:py-32 w-full flex flex-col items-center max-w-screen-xl mx-auto px-6 sm:px-8"
+>
+    <div class="reveal w-px h-32 bg-gray-800/10 mb-16"></div>
+    <h2
+        class="reveal reveal-delay-1 font-clash font-bold text-4xl md:text-5xl lg:text-6xl text-center leading-[1.1] tracking-clash max-w-4xl text-dark mb-24"
+    >
+        {headingBefore}
+        <span class="font-gambetta italic font-normal text-gray-800"
+            >{italic}</span
+        >
+        {headingAfter}
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-[32px] w-full max-w-5xl">
+        {
+            pillars.map((p, i) => (
+                <div
+                    class:list={[
+                        "reveal flex flex-col gap-4",
+                        `reveal-delay-${(i % 4) + 1}`,
+                    ]}
+                >
+                    <h3 class="font-clash font-bold text-2xl tracking-clash text-dark uppercase">
+                        {p.title}
+                    </h3>
+                    <p class="text-gray-500 text-base leading-relaxed">
+                        {p.body}
+                    </p>
+                </div>
+            ))
+        }
+    </div>
+</section>

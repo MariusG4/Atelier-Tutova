@@ -1,0 +1,118 @@
+---
+import { SITE } from "../data/site";
+import SEO from "../components/SEO.astro";
+import JsonLd from "../components/JsonLd.astro";
+import Navigation from "../components/Navigation.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+export interface Props {
+    title?: string;
+    description?: string;
+    image?: string;
+    type?: "website" | "article";
+    article?: {
+        publishedTime?: string;
+        modifiedTime?: string;
+        author?: string;
+        tags?: string[];
+    };
+    keywords?: string[];
+    noindex?: boolean;
+    canonical?: string;
+    jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+    title,
+    description,
+    image,
+    type = "website",
+    article,
+    keywords,
+    noindex,
+    canonical,
+    jsonLd,
+} = Astro.props;
+
+// Build default Organization JSON-LD
+const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    name: SITE.name,
+    description: SITE.description,
+    url: SITE.url,
+    telephone: SITE.phone,
+    email: SITE.email,
+    address: {
+        "@type": "PostalAddress",
+        streetAddress: SITE.address.street,
+        addressLocality: SITE.address.locality,
+        addressRegion: SITE.address.region,
+        postalCode: SITE.address.postalCode,
+        addressCountry: SITE.address.countryCode,
+    },
+    sameAs: [SITE.social.instagram, SITE.social.facebook],
+};
+---
+
+<!doctype html>
+<html lang={SITE.lang} class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="sitemap" href="/sitemap-index.xml" />
+        <meta name="generator" content={Astro.generator} />
+
+        <SEO
+            title={title}
+            description={description}
+            image={image}
+            type={type}
+            article={article}
+            keywords={keywords}
+            noindex={noindex}
+            canonical={canonical}
+        />
+
+        <JsonLd data={organizationSchema} />
+        {jsonLd && <JsonLd data={jsonLd} />}
+    </head>
+    <body class="min-h-screen flex flex-col">
+        <Navigation />
+        <main class="flex-1 pt-[80px]">
+            <slot />
+        </main>
+        <Footer />
+
+        <script>
+            // Reveal on scroll observer
+            const observer = new IntersectionObserver(
+                (entries) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                        }
+                    });
+                },
+                {
+                    threshold: 0.1,
+                    rootMargin: "0px 0px -80px 0px",
+                },
+            );
+
+            // Observe all reveal elements
+            document.querySelectorAll(".reveal").forEach((el) => {
+                observer.observe(el);
+            });
+
+            // Re-run on view transitions
+            document.addEventListener("astro:page-load", () => {
+                document.querySelectorAll(".reveal").forEach((el) => {
+                    observer.observe(el);
+                });
+            });
+        </script>
+    </body>
+</html>

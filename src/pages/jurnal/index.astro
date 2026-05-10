@@ -1,0 +1,140 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
+import { getCollection } from "astro:content";
+import { SITE } from "../../data/site";
+
+const title = "Jurnal";
+const description =
+    "Gânduri despre lemn, meșteșug și atelierul nostru — un jurnal despre procesele tradiționale de tâmplărie și filosofia din spatele fiecărei piese.";
+
+const allPosts = await getCollection("jurnal", ({ data }) => {
+    return !data.draft;
+});
+
+// Sort by date descending
+const sortedPosts = allPosts.sort(
+    (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
+
+const blogSchema = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    name: `${title} - ${SITE.name}`,
+    description: description,
+    url: `${SITE.url}/jurnal`,
+    inLanguage: SITE.lang,
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    keywords={[...SITE.keywords, "blog tâmplărie", "jurnal meșteșug"]}
+    jsonLd={blogSchema}
+>
+    <PageHero
+        eyebrow="Blog & Resurse"
+        title="JURNALUL ATELIERULUI"
+        italicWord="JURNALUL"
+        description="Povești din atelier, ghiduri despre lemn și îmbinări tradiționale, plus reflecții despre meșteșugul manual într-o lume accelerată."
+    />
+
+    <section class="pb-24 w-full max-w-screen-xl mx-auto px-6 sm:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {
+                sortedPosts.map((post, index) => {
+                    const { title, description, date, cover, coverAlt, tags } =
+                        post.data;
+                    const formattedDate = new Intl.DateTimeFormat("ro-RO", {
+                        year: "numeric",
+                        month: "long",
+                        day: "numeric",
+                    }).format(date);
+
+                    return (
+                        <article
+                            class:list={[
+                                "reveal group",
+                                `reveal-delay-${(index % 4) + 1}`,
+                            ]}
+                        >
+                            <a
+                                href={`/jurnal/${post.slug}`}
+                                class="block h-full flex flex-col"
+                            >
+                                <div class="aspect-[4/3] rounded-sm overflow-hidden bg-gray-200/50 mb-6 hover-trigger">
+                                    <img
+                                        src={cover}
+                                        alt={coverAlt || title}
+                                        loading={index < 3 ? "eager" : "lazy"}
+                                        decoding="async"
+                                        class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                                    />
+                                </div>
+
+                                <time
+                                    datetime={date.toISOString()}
+                                    class="text-[12px] uppercase tracking-[0.25em] text-gray-400 font-bold mb-3"
+                                >
+                                    {formattedDate}
+                                </time>
+
+                                <h2 class="font-clash font-bold text-2xl md:text-3xl tracking-clash text-dark uppercase mb-4 leading-[1.05] group-hover:text-gray-500 transition-colors">
+                                    {title}
+                                </h2>
+
+                                <p class="text-gray-500 leading-relaxed mb-4 flex-grow">
+                                    {description}
+                                </p>
+
+                                <div class="flex flex-wrap gap-2 mt-auto">
+                                    {tags.slice(0, 3).map((tag) => (
+                                        <span class="px-3 py-1 bg-gray-200/70 text-dark text-xs uppercase tracking-wide font-medium rounded-full">
+                                            {tag}
+                                        </span>
+                                    ))}
+                                </div>
+                            </a>
+                        </article>
+                    );
+                })
+            }
+        </div>
+
+        {
+            sortedPosts.length === 0 && (
+                <div class="text-center py-16">
+                    <p class="text-gray-500 text-lg">
+                        Nu există articole publicate încă.
+                    </p>
+                </div>
+            )
+        }
+    </section>
+
+    <section class="py-24 w-full border-t border-gray-800/10 bg-white/50">
+        <div class="max-w-screen-xl mx-auto px-6 sm:px-8 text-center">
+            <div class="reveal flex flex-col items-center gap-8">
+                <h2
+                    class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase max-w-3xl leading-[1.1]"
+                >
+                    VREI SĂ AFLI MAI MULTE DESPRE <span
+                        class="font-gambetta italic font-normal text-gray-800"
+                        >PROCESUL</span
+                    > NOSTRU?
+                </h2>
+                <p class="text-gray-500 text-lg max-w-2xl">
+                    Descoperă cum transformăm lemnul brut în mobilier durabil,
+                    pas cu pas.
+                </p>
+                <a
+                    href="/proces"
+                    class="inline-flex mt-4 px-8 py-4 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+                >
+                    Vezi Procesul de Lucru
+                </a>
+            </div>
+        </div>
+    </section>
+</Layout>

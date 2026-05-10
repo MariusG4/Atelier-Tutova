@@ -1,0 +1,57 @@
+---
+import type { Lucrare } from "../data/lucrari";
+
+export interface Props {
+    items: Lucrare[];
+    id?: string;
+}
+const { items, id } = Astro.props;
+
+const layoutClasses = [
+    "col-span-1 md:col-span-8 h-[500px] md:h-[600px] rounded-sm",
+    "col-span-1 md:col-span-4 h-[500px] md:h-[600px] rounded-full",
+    "col-span-1 md:col-span-5 aspect-square rounded-full md:-mt-16",
+    "col-span-1 md:col-span-7 h-[400px] md:h-[500px] rounded-sm mt-0 md:mt-8",
+];
+
+const captionPositions = [
+    "bottom-8 left-8",
+    "bottom-8 left-1/2 -translate-x-1/2",
+    "bottom-16 left-1/2 -translate-x-1/2",
+    "top-8 right-8",
+];
+---
+
+<section id={id} class="py-24 w-full max-w-screen-xl mx-auto px-6 sm:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 w-full">
+        {
+            items.slice(0, 4).map((item, i) => (
+                <a
+                    href={`/lucrari/${item.slug}`}
+                    class:list={[
+                        "reveal overflow-hidden relative hover-trigger group bg-gray-200/50 cursor-pointer block",
+                        layoutClasses[i],
+                        `reveal-delay-${(i % 4) + 1}`,
+                    ]}
+                    aria-label={`Vezi proiectul: ${item.title}`}
+                >
+                    <img
+                        src={item.cover}
+                        alt={item.title}
+                        loading="lazy"
+                        decoding="async"
+                        class="w-full h-full object-cover grayscale-[20%] reveal-img"
+                    />
+                    <span
+                        class:list={[
+                            "absolute bg-bg px-4 py-2 uppercase text-[12px] tracking-widest font-bold whitespace-nowrap",
+                            captionPositions[i],
+                        ]}
+                    >
+                        {item.title}
+                    </span>
+                </a>
+            ))
+        }
+    </div>
+</section>

@@ -1,0 +1,283 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { SITE } from "../../data/site";
+
+export async function getStaticPaths() {
+    const posts = await getCollection("jurnal");
+    return posts.map((post) => ({
+        params: { slug: post.slug },
+        props: { post },
+    }));
+}
+
+interface Props {
+    post: CollectionEntry<"jurnal">;
+}
+
+const { post } = Astro.props;
+const { Content } = await post.render();
+
+const {
+    title,
+    description,
+    date,
+    updated,
+    author,
+    cover,
+    coverAlt,
+    tags,
+    readingTime,
+} = post.data;
+
+const formattedDate = new Intl.DateTimeFormat("ro-RO", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+}).format(date);
+
+const formattedUpdated = updated
+    ? new Intl.DateTimeFormat("ro-RO", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+      }).format(updated)
+    : null;
+
+const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: title,
+    description: description,
+    image: cover,
+    datePublished: date.toISOString(),
+    dateModified: updated ? updated.toISOString() : date.toISOString(),
+    author: {
+        "@type": "Organization",
+        name: author,
+    },
+    publisher: {
+        "@type": "Organization",
+        name: SITE.name,
+        logo: {
+            "@type": "ImageObject",
+            url: `${SITE.url}/logo.svg`,
+        },
+    },
+    mainEntityOfPage: {
+        "@type": "WebPage",
+        "@id": `${SITE.url}/jurnal/${post.slug}`,
+    },
+    keywords: tags.join(", "),
+    inLanguage: SITE.lang,
+};
+
+const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+        {
+            "@type": "ListItem",
+            position: 1,
+            name: "Acasă",
+            item: SITE.url,
+        },
+        {
+            "@type": "ListItem",
+            position: 2,
+            name: "Jurnal",
+            item: `${SITE.url}/jurnal`,
+        },
+        {
+            "@type": "ListItem",
+            position: 3,
+            name: title,
+            item: `${SITE.url}/jurnal/${post.slug}`,
+        },
+    ],
+};
+---
+
+<Layout
+    title={title}
+    description={description}
+    image={cover}
+    type="article"
+    article={{
+        publishedTime: date.toISOString(),
+        modifiedTime: updated ? updated.toISOString() : date.toISOString(),
+        author: author,
+        tags: tags,
+    }}
+    keywords={[...SITE.keywords, ...tags]}
+    jsonLd={[articleSchema, breadcrumbSchema]}
+>
+    <!-- Breadcrumb -->
+    <nav
+        class="w-full max-w-screen-xl mx-auto px-6 sm:px-8 pt-24 pb-8"
+        aria-label="Breadcrumb"
+    >
+        <ol class="flex items-center gap-2 text-sm text-gray-500">
+            <li><a href="/" class="hover:text-dark transition-colors">Acasă</a></li>
+            <li aria-hidden="true">/</li>
+            <li>
+                <a href="/jurnal" class="hover:text-dark transition-colors"
+                    >Jurnal</a
+                >
+            </li>
+            <li aria-hidden="true">/</li>
+            <li class="text-dark" aria-current="page">{title}</li>
+        </ol>
+    </nav>
+
+    <!-- Article Header -->
+    <article class="w-full max-w-4xl mx-auto px-6 sm:px-8 pb-24">
+        <header class="mb-12">
+            <div class="reveal mb-8">
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                    <time
+                        datetime={date.toISOString()}
+                        class="text-[12px] uppercase tracking-[0.25em] text-gray-400 font-bold"
+                    >
+                        {formattedDate}
+                    </time>
+                    {
+                        readingTime && (
+                            <>
+                                <span
+                                    class="w-1 h-1 bg-gray-400 rounded-full"
+                                    aria-hidden="true"
+                                />
+                                <span class="text-[12px] uppercase tracking-[0.25em] text-gray-400 font-bold">
+                                    {readingTime} citire
+                                </span>
+                            </>
+                        )
+                    }
+                </div>
+
+                <h1
+                    class="font-clash font-bold text-5xl md:text-6xl lg:text-7xl tracking-clash text-dark leading-[0.95] mb-8"
+                >
+                    {title}
+                </h1>
+
+                <p class="text-gray-500 text-xl leading-relaxed">
+                    {description}
+                </p>
+            </div>
+
+            <div class="reveal reveal-delay-1 flex flex-wrap gap-2 mb-8">
+                {
+                    tags.map((tag) => (
+                        <span class="px-4 py-2 bg-gray-200/70 text-dark text-sm uppercase tracking-wide font-medium rounded-full">
+                            #{tag}
+                        </span>
+                    ))
+                }
+            </div>
+
+            {
+                cover && (
+                    <div class="reveal reveal-delay-2 aspect-[16/9] rounded-sm overflow-hidden bg-gray-200/50">
+                        <img
+                            src={cover}
+                            alt={coverAlt || title}
+                            loading="eager"
+                            decoding="async"
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                )
+            }
+        </header>
+
+        <!-- Article Content -->
+        <div class="reveal reveal-delay-3 prose-tutova">
+            <Content />
+        </div>
+
+        <!-- Article Footer -->
+        <footer class="mt-16 pt-8 border-t border-gray-800/10">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                <div>
+                    <p class="text-sm text-gray-400 uppercase tracking-wide">
+                        Scris de
+                    </p>
+                    <p class="text-dark font-bold">{author}</p>
+                    {
+                        formattedUpdated && (
+                            <p class="text-sm text-gray-500 mt-2">
+                                Actualizat: {formattedUpdated}
+                            </p>
+                        )
+                    }
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <p class="text-sm text-gray-400 uppercase tracking-wide">
+                        Distribuie:
+                    </p>
+                    <a
+                        href={`https://www.facebook.com/sharer/sharer.php?u=${SITE.url}/jurnal/${post.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-dark transition-colors"
+                        aria-label="Distribuie pe Facebook"
+                    >
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"
+                            ></path>
+                        </svg>
+                    </a>
+                    <a
+                        href={`https://twitter.com/intent/tweet?url=${SITE.url}/jurnal/${post.slug}&text=${title}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="text-gray-500 hover:text-dark transition-colors"
+                        aria-label="Distribuie pe Twitter"
+                    >
+                        <svg
+                            width="24"
+                            height="24"
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                        >
+                            <path
+                                d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"
+                            ></path>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </article>
+
+    <!-- Related CTA -->
+    <section class="py-24 w-full border-t border-gray-800/10 bg-white/50">
+        <div class="max-w-screen-xl mx-auto px-6 sm:px-8 text-center">
+            <div class="reveal flex flex-col items-center gap-8">
+                <h2
+                    class="font-clash font-bold text-4xl md:text-5xl tracking-clash text-dark uppercase max-w-3xl leading-[1.1]"
+                >
+                    CITEȘTE MAI MULTE <span
+                        class="font-gambetta italic font-normal text-gray-800"
+                        >ARTICOLE</span
+                    >
+                </h2>
+                <a
+                    href="/jurnal"
+                    class="inline-flex mt-4 px-8 py-4 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+                >
+                    Vezi Toate Articolele
+                </a>
+            </div>
+        </div>
+    </section>
+</Layout>

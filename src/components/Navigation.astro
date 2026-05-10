@@ -1,0 +1,144 @@
+---
+import { NAV_LINKS, SITE } from "../data/site";
+
+const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isActive(href: string) {
+    if (href === "/") return currentPath === "/";
+    return currentPath === href || currentPath.startsWith(href + "/");
+}
+---
+
+<nav
+    class="fixed top-0 inset-x-0 z-50 h-[80px] bg-bg nav-blur border-b border-dark/5"
+    aria-label="Navigare principală"
+>
+    <div
+        class="max-w-screen-xl mx-auto px-6 sm:px-8 h-full flex items-center justify-between"
+    >
+        <a
+            href="/"
+            class="font-clash font-bold tracking-clash text-2xl uppercase text-dark"
+            aria-label={`${SITE.name} — pagina principală`}
+        >
+            Tutova
+        </a>
+
+        <div class="hidden md:flex items-center gap-12">
+            {
+                NAV_LINKS.map((link) => (
+                    <a
+                        href={link.href}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        class:list={[
+                            "text-[14px] uppercase font-medium tracking-wide transition-colors duration-150 hover:text-gray-400",
+                            isActive(link.href) ? "text-dark" : "text-dark/80",
+                        ]}
+                    >
+                        {link.label}
+                    </a>
+                ))
+            }
+        </div>
+
+        <div class="flex items-center gap-3">
+            <a
+                href="/#contact"
+                class="hidden sm:inline-flex px-6 py-3 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark hover:bg-dark hover:text-bg transition-all duration-300"
+            >
+                Contact
+            </a>
+
+            <button
+                type="button"
+                id="mobile-menu-toggle"
+                class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-gray-800/40 text-dark"
+                aria-label="Deschide meniul"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+            >
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                    class="menu-icon-open"
+                >
+                    <line x1="4" y1="7" x2="20" y2="7"></line>
+                    <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+                <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    aria-hidden="true"
+                    class="menu-icon-close hidden"
+                >
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                    <line x1="6" y1="18" x2="18" y2="6"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div
+        id="mobile-menu"
+        class="md:hidden hidden absolute top-[80px] inset-x-0 bg-bg nav-blur border-b border-dark/5"
+    >
+        <div class="px-6 py-8 flex flex-col gap-6">
+            {
+                NAV_LINKS.map((link) => (
+                    <a
+                        href={link.href}
+                        aria-current={isActive(link.href) ? "page" : undefined}
+                        class="text-2xl font-clash uppercase tracking-clash text-dark"
+                    >
+                        {link.label}
+                    </a>
+                ))
+            }
+            <a
+                href="/#contact"
+                class="mt-4 self-start px-6 py-3 rounded-full border border-gray-800 text-[14px] uppercase font-medium tracking-wide text-dark"
+            >
+                Contact
+            </a>
+        </div>
+    </div>
+</nav>
+
+<script>
+    const toggle = document.getElementById("mobile-menu-toggle");
+    const menu = document.getElementById("mobile-menu");
+    const iconOpen = toggle?.querySelector(".menu-icon-open");
+    const iconClose = toggle?.querySelector(".menu-icon-close");
+
+    function setOpen(open: boolean) {
+        if (!toggle || !menu) return;
+        toggle.setAttribute("aria-expanded", String(open));
+        menu.classList.toggle("hidden", !open);
+        iconOpen?.classList.toggle("hidden", open);
+        iconClose?.classList.toggle("hidden", !open);
+        document.body.style.overflow = open ? "hidden" : "";
+    }
+
+    toggle?.addEventListener("click", () => {
+        const isOpen = toggle.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+    });
+
+    // Close menu on link click or escape
+    menu?.querySelectorAll("a").forEach((a) =>
+        a.addEventListener("click", () => setOpen(false)),
+    );
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") setOpen(false);
+    });
+</script>
